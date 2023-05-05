@@ -64,6 +64,16 @@ func (c *ctrl) advanceTargetTurn(id TargetID) {
   //some logic here to move it to the front
 }
 
+func (c *ctrl) advanceTargetAVPercent(id TargetID, per float64) {
+  idx := c.findTargetPos(id)
+  c.targets[idx].gauge -= 10000 * per
+}
+
+func (c *ctrl) delayTargetAVPercent(id TargetID, per float64) {
+  idx := c.findTargetPos(id)
+  c.targets[idx].gauge += 10000 * per
+}
+
 func (c *ctrl) whoNextIndex() int {
   idx := -1
   lowest = FLOAT_MAX
