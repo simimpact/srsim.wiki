@@ -36,3 +36,61 @@ SubtractAV (IE: another target takes turn):
 AddAV (adding for posterity but nothing does this atm? Could see a character/debuff like this in future though):
     new_gauge = current_gauge + speed  * av_increase
 ```
+
+Rough unoptimized psuedo ish code
+```go
+type target struct {
+  id TargetID
+  gauge float64
+}
+
+type ctrl struct {
+  targets []target //maybe should be a linked list here or w/e idk
+  statService SomeStatService
+}
+
+func (c *ctrl) findTargetPos(id TargetID) {
+  for i, v := range c.targets {
+    if v.id == id {
+      return i
+    }
+  }
+  //???
+  panic("wtf")
+}
+
+func (c *ctrl) advanceTargetTurn(id TargetID) {
+  idx := c.findTargetPos(id)
+  //some logic here to move it to the front
+}
+
+func (c *ctrl) whoNextIndex() int {
+  idx := -1
+  lowest = FLOAT_MAX
+  for i, v := range c.targets {
+    av := v.gauge / c.statService.Speed(v)
+    //< here should only pick up the first lowest av in the list
+    if av < lowest {
+      lowest = av
+      idx = i
+    }
+  }
+  if idx == -1 {
+    panic("wtf")
+  }
+  return idx
+}
+
+func (c *ctrl) reduceGaugeWithAV(av float64) {
+  for i, v := range c.targets {
+    c.targets[i].gauge -= av * c.statService.Speed(v)
+  }
+}
+
+func (c *ctrl) AdvanceTurn() TargetID {
+  nextIdx := c.whoNextIndex()
+  c.reduceGaugeWithAV(
+    c.targets[nextIdx],
+  )
+}
+```
