@@ -97,10 +97,15 @@ func (c *ctrl) reduceGaugeWithAV(av float64) {
   }
 }
 
+func (c *ctrl) resetGauge(idx int) {
+  c.targets[i].gauge = 10000
+}
+
 func (c *ctrl) AdvanceTurn() TargetID {
   nextIdx := c.whoNextIndex()
   c.reduceGaugeWithAV(
     c.targets[nextIdx],
   )
+  c.resetGauge(nextIdx)
 }
 ```
