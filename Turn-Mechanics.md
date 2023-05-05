@@ -109,3 +109,7 @@ func (c *ctrl) AdvanceTurn() TargetID {
   c.resetGauge(nextIdx)
 }
 ```
+
+Re tied from Cyn
+
+![image](https://user-images.githubusercontent.com/906239/236526465-1d152f91-9b71-43e6-bc53-801de2702b3e.png)
