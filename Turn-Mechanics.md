@@ -37,6 +37,8 @@ AddAV (adding for posterity but nothing does this atm? Could see a character/deb
     new_gauge = current_gauge + speed  * av_increase
 ```
 
+## Psuedo code
+
 Rough unoptimized psuedo ish code
 ```go
 type target struct {
